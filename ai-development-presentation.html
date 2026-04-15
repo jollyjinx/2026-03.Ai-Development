@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Development</title>
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --ink: #182026;
+      --muted: #596169;
+      --line: #d8d2c4;
+      --accent: #0f766e;
+      --accent-2: #b45309;
+      --panel: #ffffff;
+      --code-bg: #15202b;
+      --code-ink: #edf2f7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 0.08em;
+      text-underline-offset: 0.16em;
+    }
+
+    .deck {
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      min-height: 100vh;
+      width: 100vw;
+      padding: 5.2vh 7vw 8vh;
+      position: absolute;
+      inset: 0;
+      overflow: auto;
+    }
+
+    .slide.active {
+      display: grid;
+      align-content: center;
+      gap: 2.4rem;
+    }
+
+    .slide.compact.active {
+      align-content: start;
+    }
+
+    .slide.center {
+      text-align: center;
+    }
+
+    .slide::before {
+      content: "";
+      border-top: 5px solid var(--accent);
+      left: 7vw;
+      position: absolute;
+      right: 7vw;
+      top: 3.5vh;
+    }
+
+    .eyebrow {
+      color: var(--accent-2);
+      font-size: clamp(2.35rem, 5vw, 5rem);
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1;
+      margin: 0 0 0.45rem;
+      max-width: 14ch;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 8vw, 7rem);
+      line-height: 0.95;
+      max-width: 12ch;
+    }
+
+    h2 {
+      color: var(--muted);
+      font-size: clamp(1.25rem, 2.2vw, 2rem);
+      font-weight: 500;
+      line-height: 1.25;
+      max-width: 34ch;
+    }
+
+    h3 {
+      font-size: clamp(1.35rem, 2.2vw, 2.1rem);
+      line-height: 1.12;
+    }
+
+    .lede {
+      color: var(--muted);
+      font-size: clamp(1.25rem, 2.2vw, 2rem);
+      line-height: 1.35;
+      max-width: 48ch;
+    }
+
+    .title-layout {
+      display: grid;
+      gap: 1.8rem;
+      justify-items: start;
+    }
+
+    .title-layout .eyebrow {
+      font-size: clamp(0.9rem, 1.2vw, 1.15rem);
+      line-height: 1.2;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1.35rem;
+      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    }
+
+    .two-column {
+      align-items: center;
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    }
+
+    .three-column {
+      display: grid;
+      gap: 1.1rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: clamp(1rem, 1.8vw, 1.5rem);
+      box-shadow: 0 18px 42px rgb(34 31 25 / 8%);
+    }
+
+    .card h3 {
+      margin-bottom: 0.55rem;
+    }
+
+    ul,
+    ol {
+      display: grid;
+      gap: 0.7rem;
+      margin: 0;
+      padding-left: 1.4em;
+    }
+
+    li {
+      font-size: clamp(1.15rem, 1.8vw, 1.75rem);
+      line-height: 1.25;
+    }
+
+    .small-list li {
+      font-size: clamp(0.98rem, 1.25vw, 1.24rem);
+    }
+
+    .big-list li {
+      font-size: clamp(1.35rem, 2.2vw, 2.05rem);
+    }
+
+    .image-frame {
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      cursor: zoom-in;
+      display: flex;
+      justify-content: center;
+      max-height: 64vh;
+      min-height: 18rem;
+      overflow: hidden;
+      padding: 1rem;
+    }
+
+    .image-frame img {
+      display: block;
+      height: auto;
+      max-height: 60vh;
+      max-width: 100%;
+      object-fit: contain;
+      width: auto;
+    }
+
+    .image-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .image-grid .image-frame {
+      max-height: 48vh;
+      min-height: 14rem;
+    }
+
+    .image-grid img {
+      max-height: 44vh;
+    }
+
+    .lightbox {
+      align-items: center;
+      background: rgb(24 32 38 / 92%);
+      display: none;
+      inset: 0;
+      justify-content: center;
+      padding: 4vh 4vw;
+      position: fixed;
+      z-index: 100;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      background: var(--panel);
+      border-radius: 8px;
+      box-shadow: 0 24px 80px rgb(0 0 0 / 38%);
+      cursor: zoom-out;
+      max-height: 92vh;
+      max-width: 92vw;
+      object-fit: contain;
+      padding: 0.6rem;
+    }
+
+    .lightbox button {
+      background: var(--panel);
+      position: fixed;
+      right: 2rem;
+      top: 1.5rem;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border-radius: 8px;
+      color: var(--code-ink);
+      font-size: clamp(0.72rem, 1.05vw, 1rem);
+      line-height: 1.35;
+      margin: 0;
+      max-height: 68vh;
+      overflow: auto;
+      padding: 1.2rem;
+      tab-size: 2;
+      white-space: pre;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    .meta {
+      align-items: center;
+      bottom: 2.4vh;
+      color: var(--muted);
+      display: flex;
+      font-size: 0.95rem;
+      gap: 1rem;
+      justify-content: space-between;
+      left: 7vw;
+      position: fixed;
+      right: 7vw;
+      z-index: 20;
+    }
+
+    .progress {
+      background: var(--line);
+      border-radius: 999px;
+      flex: 1;
+      height: 0.42rem;
+      overflow: hidden;
+    }
+
+    .progress span {
+      background: var(--accent);
+      display: block;
+      height: 100%;
+      width: 0;
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    button {
+      align-items: center;
+      appearance: none;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      font: inherit;
+      height: 2.35rem;
+      justify-content: center;
+      min-width: 2.35rem;
+      padding: 0 0.75rem;
+    }
+
+    button:hover,
+    button:focus-visible {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .speaker-note {
+      color: var(--muted);
+      font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+      line-height: 1.35;
+      max-width: 72ch;
+    }
+
+    @media screen and (max-width: 820px) {
+      body {
+        overflow: auto;
+      }
+
+      .slide {
+        position: relative;
+      }
+
+      .slide,
+      .slide.active {
+        display: grid;
+        min-height: auto;
+      }
+
+      .slide:not(.active) {
+        display: none;
+      }
+
+      .two-column,
+      .three-column,
+      .image-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .meta {
+        background: rgb(247 245 239 / 92%);
+        bottom: 0;
+        left: 0;
+        padding: 0.7rem 1rem;
+        right: 0;
+      }
+    }
+
+    @media print {
+      body {
+        overflow: visible;
+      }
+
+      .deck {
+        height: auto;
+      }
+
+      .slide,
+      .slide.active {
+        break-after: page;
+        display: grid;
+        min-height: 100vh;
+        position: relative;
+      }
+
+      .meta {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" aria-live="polite">
+    <section class="slide active center">
+      <div class="title-layout">
+        <p class="eyebrow">AI Development</p>
+        <h1>How AI Works</h1>
+        <p class="lede">A practical explanation of modern AI and how we use it in our development process.</p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Goal</p>
+        <h2>Build a useful mental model</h2>
+      </div>
+      <ul class="big-list">
+        <li>AI systems are trained pattern-recognition systems, not magic.</li>
+        <li>LLMs predict useful next tokens from context, instructions, and learned representations.</li>
+        <li>Coding agents need clear goals, relevant context, tools, and review.</li>
+        <li>AI output still needs engineering judgment, tests, and source control discipline.</li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Agenda</p>
+        <h2>Talk structure</h2>
+      </div>
+      <ol class="big-list">
+        <li>How neural networks evolved</li>
+        <li>Why deep learning became practical</li>
+        <li>How LLMs and GPT-style models work</li>
+        <li>Why hallucinations happen</li>
+        <li>How we use AI in development</li>
+        <li>Current tools, workflows, and guardrails</li>
+      </ol>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">1990s</p>
+        <h2>Early neural networks</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Deep Blue</h3>
+          <p class="speaker-note">1997: brute-force search plus heuristics, not a modern neural-network approach.</p>
+        </article>
+        <article class="card">
+          <h3>Weights</h3>
+          <p class="speaker-note">Learned parameters encode patterns from examples.</p>
+        </article>
+        <article class="card">
+          <h3>Backpropagation</h3>
+          <p class="speaker-note">Training adjusts weights from error signals.</p>
+        </article>
+        <article class="card">
+          <h3>Overfitting</h3>
+          <p class="speaker-note">A model can learn accidental patterns instead of the intended concept.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Around 2012</p>
+        <h2>The deep learning breakthrough</h2>
+      </div>
+      <div class="three-column">
+        <article class="card">
+          <h3>ImageNet</h3>
+          <p class="speaker-note">Large benchmark datasets made progress measurable.</p>
+        </article>
+        <article class="card">
+          <h3>ReLU</h3>
+          <p class="speaker-note">ReLU helped gradients keep flowing through deeper networks.</p>
+        </article>
+        <article class="card">
+          <h3>CNNs</h3>
+          <p class="speaker-note">Convolutional layers made image pattern recognition practical.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Reinforcement Learning</p>
+        <h2>Learning through reward</h2>
+      </div>
+      <ul class="big-list">
+        <li>Improve behavior through reward signals and repeated attempts.</li>
+        <li>Self-play lets a system generate its own training data.</li>
+        <li>AlphaGo's Move 37 showed a strategy that surprised professional players.</li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">LLMs</p>
+        <h2>Tokens are the input units</h2>
+      </div>
+      <div class="two-column">
+        <ul class="big-list">
+          <li>LLMs do not read text exactly like humans do.</li>
+          <li>Text is split into words, word fragments, punctuation, and symbols.</li>
+          <li>Demo: inspect <code>strawberry</code> with a tokenizer.</li>
+        </ul>
+        <article class="card">
+          <h3>Demo link</h3>
+          <p class="lede"><a href="https://tiktokenizer.vercel.app">tiktokenizer.vercel.app</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Transformers</p>
+        <h2>Attention connects context</h2>
+      </div>
+      <div class="two-column">
+        <ul>
+          <li>Attention compares parts of the context with other parts of the context.</li>
+          <li>This helps the model learn relationships between words, code, concepts, and instructions.</li>
+          <li>The key paper is <a href="https://arxiv.org/pdf/1706.03762">Attention Is All You Need</a>.</li>
+        </ul>
+        <figure class="image-frame">
+          <img src="images/transformer.png" alt="Transformer architecture diagram">
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Representations</p>
+        <h2>Meaning as vector space</h2>
+      </div>
+      <div class="two-column">
+        <ul>
+          <li>Models represent tokens and concepts as vectors.</li>
+          <li>Similar meanings tend to be close together.</li>
+          <li>This lets models generalize from examples to new prompts.</li>
+        </ul>
+        <figure class="image-frame">
+          <img src="images/vectorspace.png" alt="Vector space visualization">
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide compact">
+      <div>
+        <p class="eyebrow">Context</p>
+        <h2>The model's working memory</h2>
+      </div>
+      <div class="image-grid">
+        <figure class="image-frame">
+          <img src="images/nanogptvisualisation.png" alt="nanoGPT visualization">
+        </figure>
+        <figure class="image-frame">
+          <img src="images/nanogpt vs. gpt3.png" alt="nanoGPT versus GPT-3 comparison">
+        </figure>
+      </div>
+      <p class="speaker-note">More context can help, but irrelevant context can also distract the model. Good prompts include the right files, constraints, and examples.</p>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Base Models</p>
+        <h2>Prediction before assistance</h2>
+      </div>
+      <div class="two-column">
+        <ul>
+          <li>A base model predicts continuations from training data.</li>
+          <li>It can be powerful without being helpful, safe, or instruction-following.</li>
+        </ul>
+        <figure class="image-frame">
+          <img src="images/basemodel.png" alt="Base model diagram">
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide compact">
+      <div>
+        <p class="eyebrow">Chat Models</p>
+        <h2>From prediction to assistant behavior</h2>
+      </div>
+      <div class="image-grid">
+        <figure class="image-frame">
+          <img src="images/basemodel-creating an assistant.png" alt="Creating an assistant diagram">
+        </figure>
+        <figure class="image-frame">
+          <img src="images/basemodel-why is sky blue.png" alt="Assistant answers why the sky is blue">
+        </figure>
+      </div>
+      <p class="speaker-note">Chat models are adapted to follow instructions and produce assistant-style answers.</p>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Hallucinations</p>
+        <h2>Plausible is not the same as true</h2>
+      </div>
+      <div class="two-column">
+        <ul>
+          <li>LLMs are optimized to produce plausible continuations.</li>
+          <li>They can sound confident while being wrong.</li>
+          <li>Use sources, local files, tests, compiler output, and review.</li>
+        </ul>
+        <figure class="image-frame">
+          <img src="images/basemodel-halucination.png" alt="Base model hallucination example">
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Diffusion Models</p>
+        <h2>Generating images by denoising</h2>
+      </div>
+      <div class="two-column">
+        <ul>
+          <li>Commonly used for image generation and image editing.</li>
+          <li>Training teaches the model to reverse a noise process.</li>
+          <li>Generation starts from noise and moves toward a prompt-matching image.</li>
+        </ul>
+        <figure class="image-frame">
+          <img src="images/diffusion-kemalpiro.png" alt="Diffusion model overview">
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Development</p>
+        <h2>Where AI helps</h2>
+      </div>
+      <div class="grid">
+        <article class="card"><h3>Explore</h3><p class="speaker-note">Understand unfamiliar code and logs.</p></article>
+        <article class="card"><h3>Draft</h3><p class="speaker-note">Generate first implementations and docs.</p></article>
+        <article class="card"><h3>Refactor</h3><p class="speaker-note">Handle repetitive or mechanical changes.</p></article>
+        <article class="card"><h3>Review</h3><p class="speaker-note">Find bugs, missing tests, and edge cases.</p></article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Agent Workflow</p>
+        <h2>How we use coding agents</h2>
+      </div>
+      <ol>
+        <li>Give the agent a concrete goal.</li>
+        <li>Provide relevant files, constraints, and expected behavior.</li>
+        <li>Let the agent inspect the codebase before changing code.</li>
+        <li>Keep changes small enough to review.</li>
+        <li>Run tests, builds, linters, or previews.</li>
+        <li>Review the diff like any other change.</li>
+      </ol>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Prompting</p>
+        <h2>What the agent needs</h2>
+      </div>
+      <div class="grid">
+        <article class="card"><h3>Preprompt</h3><p class="speaker-note">Stable project rules, coding style, and safety constraints.</p></article>
+        <article class="card"><h3>Main prompt</h3><p class="speaker-note">The immediate task and desired outcome.</p></article>
+        <article class="card"><h3>Context</h3><p class="speaker-note">Files, logs, screenshots, test output, and docs.</p></article>
+        <article class="card"><h3>Acceptance</h3><p class="speaker-note">How we know the task is done.</p></article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">MCP</p>
+        <h2>Connecting agents to tools</h2>
+      </div>
+      <ul class="big-list">
+        <li>MCP servers expose tools such as Xcode, Jira, Confluence, GitLab, Sentry, and TeamCity.</li>
+        <li>The agent can inspect real project data instead of guessing.</li>
+        <li>The local configuration lives in <a href="example-mcp.json"><code>example-mcp.json</code></a>.</li>
+      </ul>
+    </section>
+
+    <section class="slide compact">
+      <div>
+        <p class="eyebrow">Example</p>
+        <h2>example-mcp.json</h2>
+      </div>
+      <pre><code>{
+  "mcpServers": {
+    "xcode": {
+      "command": "/usr/bin/xcrun",
+      "args": ["mcpbridge"]
+    },
+    "Sentry": {
+      "command": "npx",
+      "args": ["@sentry/mcp-server@latest"],
+      "env": {
+        "SENTRY_ACCESS_TOKEN": "TOKEN_HERE",
+        "SENTRY_HOST": "sentry.example.com"
+      }
+    },
+    "mcp-atlassian": {
+      "command": "uvx",
+      "args": ["--python=3.12", "mcp-atlassian"],
+      "env": {
+        "JIRA_URL": "https://jira.example.com",
+        "JIRA_USERNAME": "USERNAME_HERE",
+        "JIRA_PERSONAL_TOKEN": "TOKEN_HERE",
+        "CONFLUENCE_URL": "https://wiki.example.com",
+        "CONFLUENCE_USERNAME": "USERNAME_HERE",
+        "CONFLUENCE_PERSONAL_TOKEN": "TOKEN_HERE"
+      }
+    }
+  }
+}</code></pre>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Guardrails</p>
+        <h2>Keep ownership with the developer</h2>
+      </div>
+      <ul>
+        <li>Use source control and inspect every diff.</li>
+        <li>Do not paste secrets, customer data, or private credentials into external tools.</li>
+        <li>Prefer small tasks with clear acceptance criteria.</li>
+        <li>Require tests for behavior changes.</li>
+        <li>Treat AI explanations as hypotheses until verified.</li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Tools</p>
+        <h2>Current landscape</h2>
+      </div>
+      <div class="three-column">
+        <article class="card">
+          <h3>LLMs</h3>
+          <ul class="small-list">
+            <li>ChatGPT</li>
+            <li>Claude</li>
+            <li>Gemini</li>
+            <li>Mistral</li>
+            <li>Kimi</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Coding</h3>
+          <ul class="small-list">
+            <li>Codex</li>
+            <li>Cursor</li>
+            <li>Claude Code</li>
+            <li>GitHub Copilot</li>
+            <li>OpenCode</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Local</h3>
+          <ul class="small-list">
+            <li>LM Studio</li>
+            <li>Ollama</li>
+            <li>Open-weight models</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Close</p>
+        <h2>Practical takeaways</h2>
+      </div>
+      <ul class="big-list">
+        <li>AI is useful pattern recognition plus context, tools, and iteration.</li>
+        <li>Better context produces better output.</li>
+        <li>Verification is part of the workflow, not an optional afterthought.</li>
+        <li>The developer remains responsible for the final result.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="meta" aria-label="Presentation controls">
+    <span id="counter">1 / 22</span>
+    <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+    <div class="controls">
+      <button id="prev" type="button" aria-label="Previous slide" title="Previous slide">&lt;</button>
+      <button id="next" type="button" aria-label="Next slide" title="Next slide">&gt;</button>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Expanded image">
+    <button id="close-lightbox" type="button" aria-label="Close expanded image" title="Close expanded image">x</button>
+    <img id="lightbox-image" src="" alt="">
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const counter = document.querySelector("#counter");
+    const progress = document.querySelector("#progress");
+    const prev = document.querySelector("#prev");
+    const next = document.querySelector("#next");
+    const lightbox = document.querySelector("#lightbox");
+    const lightboxImage = document.querySelector("#lightbox-image");
+    const closeLightbox = document.querySelector("#close-lightbox");
+    let index = 0;
+    let lightboxOpen = false;
+
+    function showSlide(nextIndex) {
+      index = Math.max(0, Math.min(slides.length - 1, nextIndex));
+      slides.forEach((slide, slideIndex) => {
+        slide.classList.toggle("active", slideIndex === index);
+      });
+      counter.textContent = `${index + 1} / ${slides.length}`;
+      progress.style.width = `${((index + 1) / slides.length) * 100}%`;
+      window.location.hash = `slide-${index + 1}`;
+    }
+
+    function move(delta) {
+      showSlide(index + delta);
+    }
+
+    function openLightbox(image) {
+      lightboxImage.src = image.currentSrc || image.src;
+      lightboxImage.alt = image.alt;
+      lightbox.classList.add("open");
+      lightboxOpen = true;
+      closeLightbox.focus();
+    }
+
+    function hideLightbox() {
+      lightbox.classList.remove("open");
+      lightboxImage.src = "";
+      lightboxImage.alt = "";
+      lightboxOpen = false;
+    }
+
+    prev.addEventListener("click", () => move(-1));
+    next.addEventListener("click", () => move(1));
+    closeLightbox.addEventListener("click", hideLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox || event.target === lightboxImage) {
+        hideLightbox();
+      }
+    });
+
+    document.querySelectorAll(".image-frame img").forEach((image) => {
+      image.addEventListener("click", () => openLightbox(image));
+      image.setAttribute("tabindex", "0");
+      image.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openLightbox(image);
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (lightboxOpen) {
+        if (event.key === "Escape" || event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          hideLightbox();
+        }
+        return;
+      }
+
+      if (event.key === "ArrowRight" || event.key === " " || event.key === "PageDown") {
+        event.preventDefault();
+        move(1);
+      }
+      if (event.key === "ArrowLeft" || event.key === "PageUp") {
+        event.preventDefault();
+        move(-1);
+      }
+      if (event.key === "Home") {
+        event.preventDefault();
+        showSlide(0);
+      }
+      if (event.key === "End") {
+        event.preventDefault();
+        showSlide(slides.length - 1);
+      }
+    });
+
+    const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+    if (hashMatch) {
+      showSlide(Number(hashMatch[1]) - 1);
+    } else {
+      showSlide(0);
+    }
+  </script>
+</body>
+</html>

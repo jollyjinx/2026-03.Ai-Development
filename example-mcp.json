@@ -1,0 +1,61 @@
+{
+  "mcpServers": {
+    "xcode": {
+      "command": "/usr/bin/xcrun",
+      "args": ["mcpbridge"]
+    },
+    "Sentry": {
+      "command": "npx",
+      "args": [
+        "@sentry/mcp-server@latest"
+      ],
+      "env": {
+        "SENTRY_ACCESS_TOKEN": "TOKEN_HERE",
+        "SENTRY_HOST": "sentry.example.com"
+      }
+    },
+    "mcp-atlassian": {
+      "command": "uvx",
+      "args": [
+        "--python=3.12",
+        "mcp-atlassian"
+      ],
+      "env": {
+        "JIRA_URL": "https://jira.example.com",
+        "JIRA_USERNAME": "USERNAME_HERE",
+        "JIRA_PERSONAL_TOKEN": "TOKEN_HERE",
+        "CONFLUENCE_URL": "https://wiki.example.com",
+        "CONFLUENCE_USERNAME": "USERNAME_HERE",
+        "CONFLUENCE_PERSONAL_TOKEN": "TOKEN_HERE"
+      }
+    },
+    "gitlab": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@zereight/mcp-gitlab"
+      ],
+      "env": {
+        "GITLAB_PERSONAL_ACCESS_TOKEN": "TOKEN_HERE",
+        "GITLAB_API_URL": "https://gitlab.example.com",
+        "GITLAB_PROJECT_ID": "1",
+        "GITLAB_ALLOWED_PROJECT_IDS": "1,2,3",
+        "GITLAB_READ_ONLY_MODE": "false",
+        "USE_GITLAB_WIKI": "false",
+        "USE_MILESTONE": "false",
+        "USE_PIPELINE": "false"
+      }
+    },
+    "teamcity": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@daghis/teamcity-mcp",
+        "--url",
+        "https://teamcity.example.com",
+        "--token",
+        "TOKEN_HERE"
+      ]
+    }
+  }
+}
