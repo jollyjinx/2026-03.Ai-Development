@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Development</title>
+  <title>Working with AI in April 2026</title>
   <style>
     :root {
       --bg: #f7f5ef;
@@ -183,6 +183,25 @@
       font-size: clamp(0.98rem, 1.25vw, 1.24rem);
     }
 
+    .link-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .link-list li {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: clamp(1.05rem, 1.45vw, 1.35rem);
+      line-height: 1.25;
+      padding: 0.9rem 1rem;
+    }
+
+    .link-list strong {
+      display: block;
+      margin-bottom: 0.18rem;
+    }
+
     .big-list li {
       font-size: clamp(1.35rem, 2.2vw, 2.05rem);
     }
@@ -225,6 +244,11 @@
       max-height: 44vh;
     }
 
+    .text-preview {
+      cursor: zoom-in;
+      max-height: 56vh;
+    }
+
     .lightbox {
       align-items: center;
       background: rgb(24 32 38 / 92%);
@@ -245,10 +269,30 @@
       border-radius: 8px;
       box-shadow: 0 24px 80px rgb(0 0 0 / 38%);
       cursor: zoom-out;
+      display: none;
       max-height: 92vh;
       max-width: 92vw;
       object-fit: contain;
       padding: 0.6rem;
+    }
+
+    .lightbox.show-image img {
+      display: block;
+    }
+
+    .lightbox pre {
+      box-shadow: 0 24px 80px rgb(0 0 0 / 38%);
+      cursor: text;
+      display: none;
+      font-size: clamp(0.82rem, 1.1vw, 1.08rem);
+      max-height: 86vh;
+      max-width: 88vw;
+      min-width: min(72rem, 88vw);
+      white-space: pre-wrap;
+    }
+
+    .lightbox.show-text pre {
+      display: block;
     }
 
     .lightbox button {
@@ -400,8 +444,8 @@
   <main class="deck" aria-live="polite">
     <section class="slide active center">
       <div class="title-layout">
-        <p class="eyebrow">AI Development</p>
-        <h1>How AI Works</h1>
+        <p class="eyebrow">April 2026</p>
+        <h1>Working with AI</h1>
         <p class="lede">A practical explanation of modern AI and how we use it in our development process.</p>
       </div>
     </section>
@@ -562,6 +606,20 @@
 
     <section class="slide">
       <div>
+        <p class="eyebrow">LLM Explainers</p>
+        <h2>Links for showing how the model works</h2>
+      </div>
+      <ul class="link-list">
+        <li><strong>Interactive LLM visualization</strong><a href="https://bbycroft.net/llm">https://bbycroft.net/llm</a></li>
+        <li><strong>Transformers explained</strong><a href="https://www.youtube.com/watch?v=U2hZFMVNSE0">https://www.youtube.com/watch?v=U2hZFMVNSE0</a></li>
+        <li><strong>Transformer modern method, Moonshot AI</strong><a href="https://www.youtube.com/watch?v=2IfAVV7ewO0">https://www.youtube.com/watch?v=2IfAVV7ewO0</a></li>
+        <li><strong>Andrej Karpathy: LLMs explained</strong><a href="https://www.youtube.com/watch?v=7xTGNNLPyMI&t=3582s">https://www.youtube.com/watch?v=7xTGNNLPyMI&t=3582s</a></li>
+        <li><strong>3Blue1Brown LLM series</strong><a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi">https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi</a></li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <div>
         <p class="eyebrow">Base Models</p>
         <h2>Prediction before assistance</h2>
       </div>
@@ -628,63 +686,125 @@
 
     <section class="slide">
       <div>
-        <p class="eyebrow">Development</p>
-        <h2>Where AI helps</h2>
-      </div>
-      <div class="grid">
-        <article class="card"><h3>Explore</h3><p class="speaker-note">Understand unfamiliar code and logs.</p></article>
-        <article class="card"><h3>Draft</h3><p class="speaker-note">Generate first implementations and docs.</p></article>
-        <article class="card"><h3>Refactor</h3><p class="speaker-note">Handle repetitive or mechanical changes.</p></article>
-        <article class="card"><h3>Review</h3><p class="speaker-note">Find bugs, missing tests, and edge cases.</p></article>
-      </div>
-    </section>
-
-    <section class="slide">
-      <div>
-        <p class="eyebrow">Agent Workflow</p>
-        <h2>How we use coding agents</h2>
-      </div>
-      <ol>
-        <li>Give the agent a concrete goal.</li>
-        <li>Provide relevant files, constraints, and expected behavior.</li>
-        <li>Let the agent inspect the codebase before changing code.</li>
-        <li>Keep changes small enough to review.</li>
-        <li>Run tests, builds, linters, or previews.</li>
-        <li>Review the diff like any other change.</li>
-      </ol>
-    </section>
-
-    <section class="slide">
-      <div>
-        <p class="eyebrow">Prompting</p>
-        <h2>What the agent needs</h2>
-      </div>
-      <div class="grid">
-        <article class="card"><h3>Preprompt</h3><p class="speaker-note">Stable project rules, coding style, and safety constraints.</p></article>
-        <article class="card"><h3>Main prompt</h3><p class="speaker-note">The immediate task and desired outcome.</p></article>
-        <article class="card"><h3>Context</h3><p class="speaker-note">Files, logs, screenshots, test output, and docs.</p></article>
-        <article class="card"><h3>Acceptance</h3><p class="speaker-note">How we know the task is done.</p></article>
-      </div>
-    </section>
-
-    <section class="slide">
-      <div>
-        <p class="eyebrow">MCP</p>
-        <h2>Connecting agents to tools</h2>
+        <p class="eyebrow">Using Coding Agents</p>
+        <h2>Overview</h2>
       </div>
       <ul class="big-list">
-        <li>MCP servers expose tools such as Xcode, Jira, Confluence, GitLab, Sentry, and TeamCity.</li>
-        <li>The agent can inspect real project data instead of guessing.</li>
-        <li>The local configuration lives in <a href="example-mcp.json"><code>example-mcp.json</code></a>.</li>
+        <li>Overarching/Special Repository</li>
+        <li>System prompt</li>
+        <li>Main prompt</li>
+        <li>Main Agent file</li>
+        <li>Subproject Agent files (like memory banks in ancient times (2025))</li>
+        <li>MCP (enable only when needed)</li>
+        <li>Skills (let them generate)</li>
+        <li>Worktrees</li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Overarching Repository</p>
+        <h2>One workspace for many projects</h2>
+      </div>
+      <div class="two-column">
+        <ul>
+          <li>Collect related repositories and helper tooling in one place.</li>
+          <li>Each subfolder can still be its own independent git repository.</li>
+          <li>Give agents a stable map before they enter a subproject.</li>
+        </ul>
+        <figure class="image-frame">
+          <img src="images/overarching directory.png" alt="Overarching repository directory layout">
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide compact">
+      <div>
+        <p class="eyebrow">Agent.md / Readme.md</p>
+        <h2>Both names are used for repository guidance</h2>
+      </div>
+      <pre class="text-preview"><code># Code Workspace Overview
+
+This folder collects the repos and tooling used to develop OverarchingProject Mobile
+(iOS/macOS/Android) and related services. It is not a single git repo; each
+subfolder is its own project or utility.
+
+## Bootstrap a fresh workspace
+
+Clone this workspace repo and run `INSTALL.sh` to clone/update all required
+repositories.
+
+```bash
+git clone git@gitlab.example.com:example/mobile/mobile-workspace.git
+cd mobile-workspace
+./INSTALL.sh
+```
+
+## Where to start (primary entry points)
+
+- `OverarchingProject-iOS/README.md` - Main iOS + macOS app repo and architecture guide.
+- `Backend-Services/README.md` - backend services monorepo (TypeScript).
+- `Localization/README.md` - Localization pipeline scripts (Perl).
+
+## Agents overview
+
+- Workspace-wide guidance: `OverarchingProject-iOS/AGENTS.md`
+- Android guidance: `OverarchingProject-Android/AGENTS.md`
+- Localization guidance: `Localization/AGENTS.md`
+
+## Quick tips for coding agents
+
+- Treat each folder as an independent repo with its own tooling and conventions.
+- Prefer reading the local `README.md` inside a folder before changes.
+- Avoid committing secrets from deployment folders.</code></pre>
+      <p class="speaker-note">Example source: <code>examples/Overarching Readme.md</code></p>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Prompts</p>
+        <h2>System prompt and main prompt</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>System prompt</h3>
+          <p class="speaker-note">Stable behavior, boundaries, tools, coding style, and project rules.</p>
+        </article>
+        <article class="card">
+          <h3>Main prompt</h3>
+          <p class="speaker-note">The current task: what should change, what should not change, and how to verify it.</p>
+        </article>
+        <article class="card">
+          <h3>Agent files</h3>
+          <p class="speaker-note">Repository-specific instructions loaded from files such as <code>AGENTS.md</code>, <code>Agent.md</code>, or <code>README.md</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Subproject Agent Files</p>
+        <h2>Memory banks in ancient times (2025)</h2>
+      </div>
+      <ul class="big-list">
+        <li>Local guidance belongs near the project it describes.</li>
+        <li>Use subproject files for build steps, package conventions, test commands, and ownership boundaries.</li>
+        <li>Keep instructions current so agents do not rely on stale memory.</li>
       </ul>
     </section>
 
     <section class="slide compact">
       <div>
-        <p class="eyebrow">Example</p>
-        <h2>example-mcp.json</h2>
+        <p class="eyebrow">MCP</p>
+        <h2>Enable only when needed</h2>
       </div>
-      <pre><code>{
+      <div class="two-column">
+        <ul>
+          <li>MCP servers connect the agent to tools such as Xcode, Jira, Confluence, GitLab, Sentry, and TeamCity.</li>
+          <li>Enable only the servers that are useful for the task.</li>
+          <li>Click the JSON to enlarge and scroll the configuration.</li>
+        </ul>
+        <pre class="text-preview"><code>{
   "mcpServers": {
     "xcode": {
       "command": "/usr/bin/xcrun",
@@ -709,9 +829,92 @@
         "CONFLUENCE_USERNAME": "USERNAME_HERE",
         "CONFLUENCE_PERSONAL_TOKEN": "TOKEN_HERE"
       }
+    },
+    "gitlab": {
+      "command": "npx",
+      "args": ["-y", "@zereight/mcp-gitlab"],
+      "env": {
+        "GITLAB_PERSONAL_ACCESS_TOKEN": "TOKEN_HERE",
+        "GITLAB_API_URL": "https://gitlab.example.com"
+      }
+    },
+    "teamcity": {
+      "command": "npx",
+      "args": ["-y", "@daghis/teamcity-mcp", "--url", "https://teamcity.example.com", "--token", "TOKEN_HERE"]
     }
   }
 }</code></pre>
+      </div>
+      <p class="speaker-note">Example source: <a href="example-mcp.json"><code>example-mcp.json</code></a></p>
+    </section>
+
+    <section class="slide compact">
+      <div>
+        <p class="eyebrow">Skills</p>
+        <h2>Example: generate Jira tickets</h2>
+      </div>
+      <pre class="text-preview"><code>---
+name: example-jira-tickets
+description: >-
+  Applies Jira ticket defaults for Mobile and DEMO (summary format, components,
+  epics, custom fields). Use when creating or editing Jira tickets, Mobile work,
+  DEMO project, or when the user mentions Jira fields like Change Category,
+  Effort Category, Epic Link, or Release Note Summary.
+---
+
+# Jira ticket defaults (Mobile / DEMO)
+
+Do not create minimal tickets. Set the summary, component, epic, and required custom fields correctly.
+
+## Summary and component
+
+- Format the Jira summary as `&lt;Area&gt;: &lt;short title&gt;`.
+- Allowed area prefixes: `iOS`, `Android`, `Buildsystem`.
+- Set **Component/s** to the same area as the summary prefix (`iOS`, `Android`, or `Buildsystem`).
+
+## Required fields
+
+- Always set **Change Category** and **Effort Category**.
+- Always set **Epic Link** to the matching `Mobile ...` epic. Prefer the most specific epic; if unclear, search available Mobile epics and ask before creating the ticket.
+- Always set **Release Note Summary**:
+  - Customer-facing: short customer-facing text.
+  - Internal-only: `N/A`.
+- For normal **Bug** tickets, set **Story Points** to `3` unless the user requests a different estimate.
+
+## Jira field IDs
+
+| Field | ID |
+|-------|-----|
+| Change Category | `customfield_90001` |
+| Effort Category | `customfield_90002` |
+| Epic Link | `customfield_90003` |
+| Release Note Summary | `customfield_90004` |
+| Story Points | `customfield_90005` |
+
+## Effort Category selection
+
+| Situation | Default |
+|-----------|---------|
+| Bug fixes, internal maintenance | `Maintenance` |
+| New user-facing features | `Feature Development` |
+| Cleanup, modernization, tech debt | `Refactoring/TechDebt` |
+| Redoing previously delivered work | `Rework` |
+
+- If **Change Category** is not obvious, check the target project's allowed values and ask; do not guess.
+- Before creating Mobile tickets in **DEMO**, confirm component and epic when anything is ambiguous.</code></pre>
+      <p class="speaker-note">Example source: <code>examples/Jira SKILL.md</code></p>
+    </section>
+
+    <section class="slide">
+      <div>
+        <p class="eyebrow">Worktrees</p>
+        <h2>Parallel isolated work</h2>
+      </div>
+      <ul class="big-list">
+        <li>Use worktrees when multiple tasks or agents need the same repository.</li>
+        <li>Each worktree gets an isolated checkout and branch.</li>
+        <li>Review and merge changes intentionally.</li>
+      </ul>
     </section>
 
     <section class="slide">
@@ -767,15 +970,44 @@
 
     <section class="slide">
       <div>
-        <p class="eyebrow">Close</p>
-        <h2>Practical takeaways</h2>
+        <p class="eyebrow">Graphic Tools</p>
+        <h2>Image generation and manipulation</h2>
       </div>
-      <ul class="big-list">
-        <li>AI is useful pattern recognition plus context, tools, and iteration.</li>
-        <li>Better context produces better output.</li>
-        <li>Verification is part of the workflow, not an optional afterthought.</li>
-        <li>The developer remains responsible for the final result.</li>
-      </ul>
+      <div class="grid">
+        <article class="card">
+          <h3>OmniGen2</h3>
+          <ul class="small-list">
+            <li><a href="https://github.com/VectorSpaceLab/OmniGen2">Website</a></li>
+            <li><a href="https://huggingface.co/spaces/OmniGen2/OmniGen2">Tryout</a></li>
+            <li><a href="https://www.youtube.com/watch?v=lqh9LUddKnM&pp=ygUIT21uaWdlbjI%3D">Video</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>FLUX.1 Kontext</h3>
+          <ul class="small-list">
+            <li><a href="https://bfl.ai/models/flux-kontext">Website</a></li>
+            <li><a href="https://playground.bfl.ai/image/edit">Tryout</a></li>
+            <li><a href="https://docs.comfy.org/tutorials/flux/flux-1-kontext-dev">Installation</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>ComfyUI</h3>
+          <ul class="small-list">
+            <li><a href="https://docs.comfy.org/">Website</a></li>
+            <li><a href="https://docs.comfy.org/tutorials/flux/flux-1-kontext-dev">FLUX tutorial</a></li>
+            <li><a href="https://huggingface.co/spaces/black-forest-labs/FLUX.1-Kontext-Dev">Hugging Face demo</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide center">
+      <div class="title-layout">
+        <p class="eyebrow">April 2026</p>
+        <h1>Working with AI</h1>
+        <p class="lede">Thanx</p>
+        <p class="lede">Patrick Stein</p>
+      </div>
     </section>
   </main>
 
@@ -788,9 +1020,10 @@
     </div>
   </footer>
 
-  <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Expanded image">
-    <button id="close-lightbox" type="button" aria-label="Close expanded image" title="Close expanded image">x</button>
+  <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Expanded content">
+    <button id="close-lightbox" type="button" aria-label="Close expanded content" title="Close expanded content">x</button>
     <img id="lightbox-image" src="" alt="">
+    <pre id="lightbox-text" tabindex="0"><code></code></pre>
   </div>
 
   <script>
@@ -801,6 +1034,8 @@
     const next = document.querySelector("#next");
     const lightbox = document.querySelector("#lightbox");
     const lightboxImage = document.querySelector("#lightbox-image");
+    const lightboxText = document.querySelector("#lightbox-text");
+    const lightboxTextCode = document.querySelector("#lightbox-text code");
     const closeLightbox = document.querySelector("#close-lightbox");
     let index = 0;
     let lightboxOpen = false;
@@ -822,15 +1057,29 @@
     function openLightbox(image) {
       lightboxImage.src = image.currentSrc || image.src;
       lightboxImage.alt = image.alt;
-      lightbox.classList.add("open");
+      lightboxTextCode.textContent = "";
+      lightbox.classList.remove("show-text");
+      lightbox.classList.add("open", "show-image");
       lightboxOpen = true;
       closeLightbox.focus();
     }
 
-    function hideLightbox() {
-      lightbox.classList.remove("open");
+    function openTextLightbox(pre) {
       lightboxImage.src = "";
       lightboxImage.alt = "";
+      lightboxTextCode.textContent = pre.textContent;
+      lightboxText.scrollTop = 0;
+      lightbox.classList.remove("show-image");
+      lightbox.classList.add("open", "show-text");
+      lightboxOpen = true;
+      lightboxText.focus();
+    }
+
+    function hideLightbox() {
+      lightbox.classList.remove("open", "show-image", "show-text");
+      lightboxImage.src = "";
+      lightboxImage.alt = "";
+      lightboxTextCode.textContent = "";
       lightboxOpen = false;
     }
 
@@ -854,9 +1103,20 @@
       });
     });
 
+    document.querySelectorAll(".text-preview").forEach((pre) => {
+      pre.addEventListener("click", () => openTextLightbox(pre));
+      pre.setAttribute("tabindex", "0");
+      pre.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openTextLightbox(pre);
+        }
+      });
+    });
+
     document.addEventListener("keydown", (event) => {
       if (lightboxOpen) {
-        if (event.key === "Escape" || event.key === "Enter" || event.key === " ") {
+        if (event.key === "Escape") {
           event.preventDefault();
           hideLightbox();
         }
