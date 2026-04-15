@@ -183,6 +183,20 @@
       font-size: clamp(0.98rem, 1.25vw, 1.24rem);
     }
 
+    .dense-list {
+      gap: 0.42rem;
+      padding-left: 1.1em;
+    }
+
+    .dense-list li {
+      font-size: clamp(0.78rem, 0.98vw, 1.02rem);
+      line-height: 1.16;
+    }
+
+    .dense-list a {
+      overflow-wrap: anywhere;
+    }
+
     .link-list {
       list-style: none;
       padding-left: 0;
@@ -200,6 +214,19 @@
     .link-list strong {
       display: block;
       margin-bottom: 0.18rem;
+    }
+
+    .link-list a {
+      overflow-wrap: anywhere;
+    }
+
+    .slide.compact .link-list {
+      gap: 0.45rem;
+    }
+
+    .slide.compact .link-list li {
+      font-size: clamp(0.78rem, 0.95vw, 1rem);
+      padding: 0.52rem 0.65rem;
     }
 
     .big-list li {
@@ -1078,38 +1105,76 @@ Do not create minimal tickets. Set the summary, component, epic, and required cu
       </ul>
     </section>
 
-    <section class="slide">
+    <section class="slide compact">
       <div>
         <p class="eyebrow">Tools</p>
         <h2>Current landscape</h2>
       </div>
       <div class="three-column">
         <article class="card">
-          <h3>LLMs</h3>
-          <ul class="small-list">
-            <li>ChatGPT</li>
-            <li>Claude</li>
-            <li>Gemini</li>
-            <li>Mistral</li>
-            <li>Kimi</li>
+          <h3>LLM Services</h3>
+          <ul class="dense-list">
+            <li><a href="https://chatgpt.com">ChatGPT</a></li>
+            <li><a href="https://use.ai">Gemini</a></li>
+            <li><a href="https://chat.mistral.ai/chat">Mistral</a></li>
+            <li><a href="https://www.kimi.com/">Kimi</a></li>
+            <li><a href="https://deepseek.com">DeepSeek</a></li>
+            <li><a href="https://claude.ai">Claude</a></li>
+            <li><a href="https://grok.com/">Grok</a></li>
+            <li><a href="https://z.ai/">Z.ai</a></li>
           </ul>
         </article>
         <article class="card">
-          <h3>Coding</h3>
-          <ul class="small-list">
-            <li>Codex</li>
-            <li>Cursor</li>
-            <li>Claude Code</li>
-            <li>GitHub Copilot</li>
-            <li>OpenCode</li>
+          <h3>Coding Tools</h3>
+          <ul class="dense-list">
+            <li>Xcode: integrated AI features in recent versions.</li>
+            <li><a href="https://openai.com/codex/">Codex</a></li>
+            <li><a href="https://cursor.com/">Cursor</a></li>
+            <li><a href="https://claude.com/product/claude-code">Claude Code</a></li>
+            <li><a href="https://t3.codes">T3 Code</a></li>
+            <li><a href="https://opencode.ai/">OpenCode</a></li>
+            <li><a href="https://github.com/features/copilot">GitHub Copilot</a></li>
+            <li><a href="https://aistudio.google.com">Google AI Studio</a></li>
+            <li><a href="https://antigravity.google">Google Antigravity</a></li>
+            <li><a href="https://geminicli.com">Google Gemini CLI</a></li>
+            <li><a href="https://qwenlm.github.io/blog/qwen3-coder/">Qwen3 Coder</a></li>
+            <li><a href="https://www.augmentcode.com/product/intent">Augment Code Intent</a></li>
           </ul>
         </article>
         <article class="card">
           <h3>Local</h3>
-          <ul class="small-list">
+          <ul class="dense-list">
             <li>LM Studio</li>
             <li>Ollama</li>
             <li>Open-weight models</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide compact">
+      <div>
+        <p class="eyebrow">Tool Links</p>
+        <h2>Repositories and workflow references</h2>
+      </div>
+      <div class="two-column">
+        <article class="card">
+          <h3>Repositories</h3>
+          <ul class="dense-list">
+            <li><a href="https://github.com/sst/opencode">OpenCode repository</a></li>
+            <li><a href="https://github.com/google-gemini/gemini-cli">Gemini CLI repository</a></li>
+            <li><a href="https://github.com/pingdotgg/t3code">T3 Code repository</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Development workflow references</h3>
+          <ul class="dense-list">
+            <li><a href="https://cursor.com/docs/configuration/worktrees">Cursor Worktrees</a></li>
+            <li><a href="https://agentskills.io/home">Agent Skills</a></li>
+            <li><a href="https://cursor.com/docs/context/skills#enabling-skills">Cursor Skills</a></li>
+            <li><a href="https://github.com/AvdLee/Swift-Concurrency-Agent-Skill?tab=readme-ov-file">Swift Concurrency Agent Skill</a></li>
+            <li><code>openskills install avdlee/Swift-Concurrency-Agent-Skill</code></li>
+            <li><a href="https://github.com/twostraws/SwiftAgents">SwiftAgents AGENT.md defaults</a></li>
           </ul>
         </article>
       </div>
@@ -1154,6 +1219,89 @@ Do not create minimal tickets. Set the summary, component, epic, and required cu
         <h1>Working with AI</h1>
         <p class="lede">Thanx</p>
         <p class="lede">Patrick Stein</p>
+      </div>
+    </section>
+
+    <section class="slide compact">
+      <div>
+        <p class="eyebrow">References</p>
+        <h2>LLM services and coding tools</h2>
+      </div>
+      <div class="two-column">
+        <ul class="link-list">
+          <li><strong>ChatGPT</strong><a href="https://chatgpt.com">https://chatgpt.com</a></li>
+          <li><strong>Gemini</strong><a href="https://use.ai">https://use.ai</a></li>
+          <li><strong>Mistral</strong><a href="https://chat.mistral.ai/chat">https://chat.mistral.ai/chat</a></li>
+          <li><strong>Kimi</strong><a href="https://www.kimi.com/">https://www.kimi.com/</a></li>
+          <li><strong>DeepSeek</strong><a href="https://deepseek.com">https://deepseek.com</a></li>
+          <li><strong>Claude</strong><a href="https://claude.ai">https://claude.ai</a></li>
+          <li><strong>Grok</strong><a href="https://grok.com/">https://grok.com/</a></li>
+          <li><strong>Z.ai</strong><a href="https://z.ai/">https://z.ai/</a></li>
+        </ul>
+        <ul class="link-list">
+          <li><strong>Codex</strong><a href="https://openai.com/codex/">https://openai.com/codex/</a></li>
+          <li><strong>Cursor</strong><a href="https://cursor.com/">https://cursor.com/</a></li>
+          <li><strong>Claude Code</strong><a href="https://claude.com/product/claude-code">https://claude.com/product/claude-code</a></li>
+          <li><strong>T3 Code</strong><a href="https://t3.codes">https://t3.codes</a></li>
+          <li><strong>GitHub Copilot</strong><a href="https://github.com/features/copilot">https://github.com/features/copilot</a></li>
+          <li><strong>OpenCode</strong><a href="https://opencode.ai/">https://opencode.ai/</a></li>
+          <li><strong>Google AI Studio</strong><a href="https://aistudio.google.com">https://aistudio.google.com</a></li>
+          <li><strong>Google Antigravity</strong><a href="https://antigravity.google">https://antigravity.google</a></li>
+          <li><strong>Google Gemini CLI</strong><a href="https://geminicli.com">https://geminicli.com</a></li>
+          <li><strong>Qwen3 Coder</strong><a href="https://qwenlm.github.io/blog/qwen3-coder/">https://qwenlm.github.io/blog/qwen3-coder/</a></li>
+          <li><strong>Augment Code Intent</strong><a href="https://www.augmentcode.com/product/intent">https://www.augmentcode.com/product/intent</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide compact">
+      <div>
+        <p class="eyebrow">References</p>
+        <h2>Workflow and agent material</h2>
+      </div>
+      <ul class="link-list">
+        <li><strong>Cursor Worktrees</strong><a href="https://cursor.com/docs/configuration/worktrees">https://cursor.com/docs/configuration/worktrees</a></li>
+        <li><strong>Agent Skills</strong><a href="https://agentskills.io/home">https://agentskills.io/home</a></li>
+        <li><strong>Cursor Skills</strong><a href="https://cursor.com/docs/context/skills#enabling-skills">https://cursor.com/docs/context/skills#enabling-skills</a></li>
+        <li><strong>Swift Concurrency Agent Skill</strong><a href="https://github.com/AvdLee/Swift-Concurrency-Agent-Skill?tab=readme-ov-file">https://github.com/AvdLee/Swift-Concurrency-Agent-Skill</a></li>
+        <li><strong>SwiftAgents AGENT.md defaults</strong><a href="https://github.com/twostraws/SwiftAgents">https://github.com/twostraws/SwiftAgents</a></li>
+        <li><strong>macOS app built with Claude Code</strong><a href="https://www.indragie.com/blog/i-shipped-a-macos-app-built-entirely-by-claude-code">https://www.indragie.com/blog/i-shipped-a-macos-app-built-entirely-by-claude-code</a></li>
+      </ul>
+    </section>
+
+    <section class="slide compact">
+      <div>
+        <p class="eyebrow">References</p>
+        <h2>LLM explainers and articles</h2>
+      </div>
+      <ul class="link-list">
+        <li><strong>LLM visualization</strong><a href="https://bbycroft.net/llm">https://bbycroft.net/llm</a></li>
+        <li><strong>Attention Is All You Need</strong><a href="https://arxiv.org/pdf/1706.03762">https://arxiv.org/pdf/1706.03762</a></li>
+        <li><strong>Why language models hallucinate</strong><a href="https://openai.com/index/why-language-models-hallucinate/">https://openai.com/index/why-language-models-hallucinate/</a></li>
+        <li><strong>Andrej Karpathy: LLMs explained</strong><a href="https://www.youtube.com/watch?v=7xTGNNLPyMI&t=3582s">https://www.youtube.com/watch?v=7xTGNNLPyMI&t=3582s</a></li>
+        <li><strong>3Blue1Brown LLM series</strong><a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi">https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi</a></li>
+        <li><strong>German article about AI fundamentals</strong><a href="https://www.heise.de/blog/Jenseits-des-Hypes-Wie-Kuenstliche-Intelligenz-wirklich-funktioniert-10590422.html">https://www.heise.de/blog/Jenseits-des-Hypes-Wie-Kuenstliche-Intelligenz-wirklich-funktioniert-10590422.html</a></li>
+      </ul>
+    </section>
+
+    <section class="slide compact">
+      <div>
+        <p class="eyebrow">References</p>
+        <h2>Image tools, models, and specialized tools</h2>
+      </div>
+      <div class="two-column">
+        <ul class="link-list">
+          <li><strong>OmniGen2</strong><a href="https://github.com/VectorSpaceLab/OmniGen2">https://github.com/VectorSpaceLab/OmniGen2</a></li>
+          <li><strong>FLUX.1 Kontext</strong><a href="https://bfl.ai/models/flux-kontext">https://bfl.ai/models/flux-kontext</a></li>
+          <li><strong>ComfyUI</strong><a href="https://docs.comfy.org/">https://docs.comfy.org/</a></li>
+          <li><strong>Gemini Diffusion</strong><a href="https://deepmind.google/models/gemini-diffusion/">https://deepmind.google/models/gemini-diffusion/</a></li>
+        </ul>
+        <ul class="link-list">
+          <li><strong>Kimi K2</strong><a href="https://github.com/MoonshotAI/Kimi-K2">https://github.com/MoonshotAI/Kimi-K2</a></li>
+          <li><strong>GLM 4.5</strong><a href="https://huggingface.co/zai-org/GLM-4.5">https://huggingface.co/zai-org/GLM-4.5</a></li>
+          <li><strong>Ghidra</strong><a href="https://ghidra-sre.org/">https://ghidra-sre.org/</a></li>
+          <li><strong>Ghidra MCP</strong><a href="https://github.com/LaurieWired/GhidraMCP">https://github.com/LaurieWired/GhidraMCP</a></li>
+        </ul>
       </div>
     </section>
   </main>
