@@ -329,6 +329,34 @@
       top: 1.5rem;
     }
 
+    .lightbox-nav {
+      align-items: center;
+      display: none;
+      font-size: clamp(1.5rem, 2.2vw, 2.2rem);
+      height: 3rem;
+      justify-content: center;
+      padding: 0;
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3rem;
+    }
+
+    .lightbox.show-image.has-gallery .lightbox-nav {
+      display: inline-flex;
+    }
+
+    .lightbox-nav.prev {
+      left: 1.5rem;
+      right: auto;
+    }
+
+    .lightbox-nav.next {
+      left: auto;
+      right: 1.5rem;
+      top: 50%;
+    }
+
     pre {
       background: var(--code-bg);
       border-radius: 8px;
@@ -652,6 +680,11 @@
           <p class="speaker-note">A model can learn accidental patterns instead of the intended concept.</p>
         </article>
       </div>
+        <div class="image-grid">
+          <figure class="image-frame">
+            <img src="images/overfitting-learning.jpg" alt="Recognizing Daylight instead of tanks">
+          </figure>
+        </div>
     </section>
 
     <section class="slide compact">
@@ -1336,6 +1369,8 @@ Do not create minimal tickets. Set the summary, component, epic, and required cu
 
   <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Expanded content">
     <button id="close-lightbox" type="button" aria-label="Close expanded content" title="Close expanded content">x</button>
+    <button class="lightbox-nav prev" id="lightbox-prev" type="button" aria-label="Previous image" title="Previous image">&lt;</button>
+    <button class="lightbox-nav next" id="lightbox-next" type="button" aria-label="Next image" title="Next image">&gt;</button>
     <img id="lightbox-image" src="" alt="">
     <pre id="lightbox-text" tabindex="0"><code></code></pre>
   </div>
@@ -1351,9 +1386,13 @@ Do not create minimal tickets. Set the summary, component, epic, and required cu
     const lightboxText = document.querySelector("#lightbox-text");
     const lightboxTextCode = document.querySelector("#lightbox-text code");
     const closeLightbox = document.querySelector("#close-lightbox");
+    const lightboxPrev = document.querySelector("#lightbox-prev");
+    const lightboxNext = document.querySelector("#lightbox-next");
     const ideDemos = Array.from(document.querySelectorAll("[data-ide-demo]"));
     let index = 0;
     let lightboxOpen = false;
+    let lightboxGallery = [];
+    let lightboxGalleryIndex = 0;
     let ideTypingTimers = [];
 
     function scheduleIdeStep(callback, delay) {
@@ -1429,9 +1468,29 @@ Do not create minimal tickets. Set the summary, component, epic, and required cu
       showSlide(index + delta);
     }
 
-    function openLightbox(image) {
+    function updateLightboxImage() {
+      const image = lightboxGallery[lightboxGalleryIndex];
+      if (!image) {
+        return;
+      }
       lightboxImage.src = image.currentSrc || image.src;
       lightboxImage.alt = image.alt;
+      lightbox.classList.toggle("has-gallery", lightboxGallery.length > 1);
+    }
+
+    function stepLightboxImage(delta) {
+      if (lightboxGallery.length < 2) {
+        return;
+      }
+      lightboxGalleryIndex = (lightboxGalleryIndex + delta + lightboxGallery.length) % lightboxGallery.length;
+      updateLightboxImage();
+    }
+
+    function openLightbox(image) {
+      const slide = image.closest(".slide");
+      lightboxGallery = Array.from(slide.querySelectorAll(".image-frame img"));
+      lightboxGalleryIndex = Math.max(0, lightboxGallery.indexOf(image));
+      updateLightboxImage();
       lightboxTextCode.textContent = "";
       lightbox.classList.remove("show-text");
       lightbox.classList.add("open", "show-image");
@@ -1455,14 +1514,25 @@ Do not create minimal tickets. Set the summary, component, epic, and required cu
       lightboxImage.src = "";
       lightboxImage.alt = "";
       lightboxTextCode.textContent = "";
+      lightboxGallery = [];
+      lightboxGalleryIndex = 0;
+      lightbox.classList.remove("has-gallery");
       lightboxOpen = false;
     }
 
     prev.addEventListener("click", () => move(-1));
     next.addEventListener("click", () => move(1));
     closeLightbox.addEventListener("click", hideLightbox);
+    lightboxPrev.addEventListener("click", (event) => {
+      event.stopPropagation();
+      stepLightboxImage(-1);
+    });
+    lightboxNext.addEventListener("click", (event) => {
+      event.stopPropagation();
+      stepLightboxImage(1);
+    });
     lightbox.addEventListener("click", (event) => {
-      if (event.target === lightbox || event.target === lightboxImage) {
+      if (event.target === lightbox) {
         hideLightbox();
       }
     });
@@ -1494,6 +1564,14 @@ Do not create minimal tickets. Set the summary, component, epic, and required cu
         if (event.key === "Escape") {
           event.preventDefault();
           hideLightbox();
+        }
+        if (lightbox.classList.contains("show-image") && event.key === "ArrowLeft") {
+          event.preventDefault();
+          stepLightboxImage(-1);
+        }
+        if (lightbox.classList.contains("show-image") && event.key === "ArrowRight") {
+          event.preventDefault();
+          stepLightboxImage(1);
         }
         return;
       }
