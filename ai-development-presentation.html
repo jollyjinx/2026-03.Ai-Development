@@ -662,21 +662,24 @@
       <div class="two-column">
         <div class="grid">
           <article class="card">
-            <h3>ImageNet</h3>
-            <p class="speaker-note">Large benchmark datasets made progress measurable.</p>
+            <h3>MNIST to ImageNet</h3>
+            <p class="speaker-note">Large benchmark datasets made progress measurable. MNIST 60k vs ImageNet 1.2m</p>
           </article>
           <article class="card">
             <h3>ReLU</h3>
             <p class="speaker-note">ReLU helped gradients keep flowing through deeper networks.</p>
           </article>
           <article class="card">
-            <h3>CNNs</h3>
+            <h3>Deep CNNs on GPUs</h3>
             <p class="speaker-note">Convolutional layers made image pattern recognition practical.</p>
           </article>
         </div>
         <div class="image-grid">
           <figure class="image-frame">
             <img src="images/mnist imageset.png" alt="MNIST handwritten digit dataset examples">
+          </figure>
+          <figure class="image-frame">
+            <img src="images/imagenet-images.jpg" alt="ImageNet Example">
           </figure>
           <figure class="image-frame">
             <img src="images/mageNet-Competition-Results-50.ppm.png" alt="ImageNet competition results">
@@ -852,11 +855,11 @@
             <span class="dot green"></span>
             <span>Greeting.swift</span>
           </div>
-          <pre class="ide-code"><code><span class="code-comment">/// Function to create a friendly greeting.
-/// Input: name: String, a string whether the user is online.
+          <pre class="ide-code"><code><span class="code-comment">/// Creates a friendly greeting.
+/// Inputs: a name and an online/offline flag.
 /// Output: a sentence that can be shown in the app.</span>
 <span class="typed-code" data-code='func greeting(for name: String, isOnline: Bool) -> String {&#10;    if isOnline {&#10;        return "Hello \(name), you are online."&#10;    }&#10;&#10;    return "Hello \(name), see you later."&#10;}'></span><span class="code-caret"></span></code></pre>
-          <div class="completion-hint">hit tab to complete</div>
+          <div class="completion-hint">Press Tab to complete</div>
           <div class="tab-overlay">&lt;TAB&gt;</div>
         </div>
       </div>
@@ -872,7 +875,7 @@
         <li>System prompt</li>
         <li>Main prompt</li>
         <li>Main Agent file</li>
-        <li>Subproject Agent files (like memory banks in ancient times (2025))</li>
+        <li>Subproject agent files (similar to the memory banks of 2025)</li>
         <li>MCP (enable only when needed)</li>
         <li>Skills (let them generate)</li>
         <li>Worktrees</li>
@@ -962,7 +965,7 @@ cd mobile-workspace
     <section class="slide">
       <div>
         <p class="eyebrow">Subproject Agent Files</p>
-        <h2>Memory banks in ancient times (2025)</h2>
+        <h2>Project-local memory and guidance</h2>
       </div>
       <ul class="big-list">
         <li>Local guidance belongs near the project it describes.</li>
@@ -1102,14 +1105,14 @@ Do not create minimal tickets. Set the summary, component, epic, and required cu
       </div>
       <ul>
         <li>Use source control and inspect <b>every</b> diff.</li>
-        <li>Backup regularly. No backup, no mercy.</li>
-        <li>Different Task - different chat.</li>
-        <li>Align Directory to Chat - Global vs. iOS.</li>
-        <li>Stay inside the context length.</li>
+        <li>Back up regularly. No backup, no mercy.</li>
+        <li>Different task, different chat.</li>
+        <li>Align the directory to the chat: global vs. iOS.</li>
+        <li>Stay within the context window.</li>
         <li>Do not use <i>Extra High Thinking</i> for mundane tasks.</li>
-        <li>Generate tests.</li>
-        <li>Look out when tests change.</li>
-        <li>Use worktrees when using multiple agents at the same code.</li>
+        <li>Generate tests when appropriate.</li>
+        <li>Pay attention when tests change.</li>
+        <li>Use worktrees when multiple agents are working on the same codebase.</li>
       </ul>
     </section>
 
@@ -1125,7 +1128,7 @@ Do not create minimal tickets. Set the summary, component, epic, and required cu
             <li><a href="https://chatgpt.com">ChatGPT (OpenAI)</a></li>
             <li><a href="https://use.ai">Gemini (Google)</a></li>
             <li><a href="https://chat.mistral.ai/chat">Le Chat (Mistral)</a></li>
-            <li><a href="https://www.kimi.com/">Kimi (Moonshot ai)</a></li>
+            <li><a href="https://www.kimi.com/">Kimi (Moonshot AI)</a></li>
             <li><a href="https://deepseek.com">DeepSeek</a></li>
             <li><a href="https://claude.ai">Claude (Anthropic)</a></li>
             <li><a href="https://grok.com/">Grok (X)</a></li>
@@ -1146,6 +1149,7 @@ Do not create minimal tickets. Set the summary, component, epic, and required cu
             <li><a href="https://antigravity.google">Google Antigravity</a></li>
             <li><a href="https://geminicli.com">Google Gemini CLI</a></li>
             <li><a href="https://qwenlm.github.io/blog/qwen3-coder/">Qwen3 Coder</a></li>
+            <li><a href="https://www.augmentcode.com/product/intent">Augment Code Intent</a></li>
           </ul>
         </article>
         <article class="card">
@@ -1160,7 +1164,7 @@ Do not create minimal tickets. Set the summary, component, epic, and required cu
             <li>Devstral</li>
             <li>DeepSeek</li>
             <li>Kimi K2</li>
-            <li>GLM 5.1</li>
+            <li>GLM 4.5</li>
             <li>MiniMax</li>
           </ul>
         </article>
