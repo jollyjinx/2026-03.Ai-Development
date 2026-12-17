@@ -1501,8 +1501,9 @@ Do not create minimal tickets. Set the summary, component, epic, and required cu
   </main>
 
   <footer class="meta" aria-label="Presentation controls">
-    <span id="counter">1 / 22</span>
+    <span id="counter">1 / 32</span>
     <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+    <a id="language" href="ai-development-presentation.de.html" lang="de" hreflang="de">Deutsch</a>
     <div class="controls">
       <button id="prev" type="button" aria-label="Previous slide" title="Previous slide">&lt;</button>
       <button id="next" type="button" aria-label="Next slide" title="Next slide">&gt;</button>
@@ -1521,6 +1522,7 @@ Do not create minimal tickets. Set the summary, component, epic, and required cu
     const slides = Array.from(document.querySelectorAll(".slide"));
     const counter = document.querySelector("#counter");
     const progress = document.querySelector("#progress");
+    const language = document.querySelector("#language");
     const prev = document.querySelector("#prev");
     const next = document.querySelector("#next");
     const lightbox = document.querySelector("#lightbox");
@@ -1603,6 +1605,7 @@ Do not create minimal tickets. Set the summary, component, epic, and required cu
       counter.textContent = `${index + 1} / ${slides.length}`;
       progress.style.width = `${((index + 1) / slides.length) * 100}%`;
       window.location.hash = `slide-${index + 1}`;
+      language.hash = window.location.hash;
       startIdeDemo();
     }
 
